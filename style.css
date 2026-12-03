@@ -233,3 +233,121 @@ footer a:hover {
     text-decoration: none;
 }
 
+/* LAB03 - Flexbox i GRID */
+/* 1. Stopka zawsze na dole ekranu (na krótkich stronach) lub pod treścią */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+}
+
+
+/* 2. Pasek nagłówka: nazwa z lewej (24px), menu z prawej, wyśrodkowane w pionie */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+header h1 {
+    max-width: none;
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 24px;
+}
+
+header ul {
+    max-width: none;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+}
+
+/* 3. Układ strony głównej za pomocą nazwanych obszarów siatki (Grid) */
+.home-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "intro intro"
+        "howto announcements"
+        "rules glossary";
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.home-grid section {
+    margin-bottom: 0;
+}
+
+.intro {
+    grid-area: intro;
+}
+
+.how-to {
+    grid-area: howto;
+}
+
+.announcements {
+    grid-area: announcements;
+}
+
+.rules {
+    grid-area: rules;
+}
+
+.glossary {
+    grid-area: glossary;
+}
+
+/* 4. Sześć kart miejsc po drugiej stronie rzeki */
+.places-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.place-card {
+    background-color: var(--kolor-bialy);
+    border: 1px solid var(--kolor-rzeki);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.place-card h3 {
+    margin-top: 0;
+}
+
+.place-card .distance {
+    margin-top: auto;
+    margin-bottom: 0;
+    font-weight: bold;
+    color: var(--kolor-rzeki);
+}
+
+/* 5. Formularz rezerwacji: wybory brzegu obok siebie, przycisk po prawej */
+fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+fieldset p {
+    margin: 0;
+}
+
+.submit-row {
+    display: flex;
+    justify-content: flex-end;
+}
+
